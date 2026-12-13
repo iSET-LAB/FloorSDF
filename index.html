@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>FloorSDF · AAAI 2027</title>
+  <meta name="description" content="FloorSDF reconstructs room polygons from 3D scans using a predicted signed distance field. Explore the method and compare its predictions on Structured3D and SceneCAD.">
+  <meta property="og:title" content="FloorSDF · Floorplan Reconstruction Through Field Prediction and Geometry-Aware Vectorization">
+  <meta property="og:description" content="An interactive look at 3D scan-to-floorplan reconstruction. AAAI 2027, The University of Texas at Arlington.">
+  <link rel="icon" href="assets/mark.svg">
+  <link rel="stylesheet" href="style.css">
+  <script src="surfaces.js" defer></script>
+  <script src="site.js" defer></script>
+</head>
+<body id="top">
+<svg xmlns="http://www.w3.org/2000/svg" class="symbols" aria-hidden="true">
+  <symbol id="cube" viewBox="0 0 24 24"><path d="m12 2 9 5v10l-9 5-9-5V7zM3 7l9 5 9-5m-9 5v10"/></symbol>
+  <symbol id="right" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
+  <symbol id="out" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+  <symbol id="paper" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8zM14 2v6h6M8 12h8m-8 4h6"/></symbol>
+  <symbol id="quote" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M3 5h8v7c0 4-2 7-7 8v-3c2-.6 3-1.9 3-4H3zm11 0h8v7c0 4-2 7-7 8v-3c2-.6 3-1.9 3-4h-4z"/></symbol>
+  <symbol id="code" viewBox="0 0 24 24"><path d="m7 7-5 5 5 5m10-10 5 5-5 5m-3-14-4 18"/></symbol>
+  <symbol id="expand" viewBox="0 0 24 24"><path d="M3 9V3h6m6 0h6v6M3 15v6h6m6 0h6v-6"/></symbol>
+  <symbol id="copy-symbol" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M15 5V3H3v12h2"/></symbol>
+  <symbol id="close" viewBox="0 0 24 24"><path d="M5 5l14 14M5 19 19 5"/></symbol>
+  <symbol id="slide" viewBox="0 0 24 24"><path d="m8 8-4 4 4 4m8-8 4 4-4 4"/></symbol>
+  <symbol id="flow" viewBox="0 0 48 24"><path d="M1 12h44m-9-9 9 9-9 9"/></symbol>
+</svg>
+<header>
+  <nav aria-label="Main">
+    <a href="#top" class="brand"><img src="assets/mark.svg" alt="" width="32" height="32">FloorSDF</a>
+    <a href="#abstract">Abstract</a><a href="#method">Method</a><a href="#results">Results</a><a href="#citation">Citation</a>
+    <a href="https://iset-lab.github.io/" class="lab">iSET Lab <svg><use href="#out"/></svg></a>
+  </nav>
+</header>
+<main>
+  <section class="hero" aria-labelledby="title">
+    <div class="venue">AAAI 2027</div>
+    <h1 id="title"><span class="wordmark">Floor<span>SDF</span><span class="sr">: </span></span>Floorplan Reconstruction Through Field<br class="wide"> Prediction and Geometry-Aware Vectorization</h1>
+    <div class="authors">
+      <a href="mailto:sanjay.acharjee@uta.edu">Sanjay Acharjee</a>
+      <a href="mailto:abirkhan.ratul@uta.edu">Abir Khan Ratul</a>
+      <a href="mailto:diego.patino@uta.edu">Diego Patiño</a>
+      <a href="mailto:mdnazmus.sakib@uta.edu">Md Nazmus Sakib</a>
+    </div>
+    <p class="university">The University of Texas at Arlington</p>
+    <div class="actions">
+      <a class="button primary" href="#abstract"><svg><use href="#paper"/></svg>Abstract</a>
+      <button class="button" data-open="release"><svg><use href="#code"/></svg>Code <small>Soon</small></button>
+      <a class="button" href="#citation"><svg><use href="#quote"/></svg>BibTeX</a>
+    </div>
+    <div class="showcase" role="group" aria-label="Interactive reconstruction examples">
+      <div class="triptych">
+        <button data-layer="density" aria-label="Compare the density map from this point cloud with the final prediction">
+          <img data-src="cloud" src="assets/cloud-3301.webp" alt="Point cloud of a cutaway apartment" width="1000" height="795" fetchpriority="high">
+          <span>3D point cloud</span>
+        </button>
+        <svg class="arrow"><use href="#flow"/></svg>
+        <button data-layer="sdf" aria-label="Compare the predicted SDF with the final prediction">
+          <img data-src="field" src="assets/field-3301.webp" alt="Predicted signed distance field with warm room interiors and cool background" width="1000" height="795" fetchpriority="high">
+          <span>Predicted SDF</span>
+        </button>
+        <svg class="arrow"><use href="#flow"/></svg>
+        <button data-layer="reference" aria-label="Compare ground truth with the final prediction">
+          <img data-src="plan" src="assets/plan-3301.webp" alt="Reconstructed floorplan with distinct colors for each room" width="1000" height="795" fetchpriority="high">
+          <span>Vector floorplan</span>
+        </button>
+      </div>
+      <div class="controls">
+        <div class="pager">
+          <button data-step="-1" class="circle" aria-label="Previous scene"><svg class="prev"><use href="#right"/></svg></button>
+          <div class="dots" role="group" aria-label="Choose a scene"></div>
+          <button data-step="1" class="circle" aria-label="Next scene"><svg><use href="#right"/></svg></button>
+        </div>
+        <span class="scene" aria-live="polite">Structured3D · Scene 3301</span>
+        <button class="inspect" id="open-3d"><svg><use href="#cube"/></svg>Explore in 3D</button>
+        <button class="inspect" data-layer="sdf"><svg><use href="#slide"/></svg>Compare layers</button>
+      </div>
+    </div>
+  </section>
+  <section id="abstract" class="text">
+    <h2>Abstract</h2>
+    <p>Recent 3D scan-to-floorplan reconstruction methods typically employ structured decoders that jointly infer room instances, polygon topology, and corner geometry. This study examines whether such decoder complexity is necessary when the dense prediction target inherently reveals layout structure. We propose <strong>FloorSDF</strong>, which predicts a fixed-scale truncated signed distance field (SDF) from a top-down density map. The sign and magnitude of the SDF provide cues for room support, boundary distance, and interior depth, which enable efficient deterministic field-to-vector operations to recover room instances and polygons. A 0.19M-parameter graph neural network (GNN) subsequently corrects residual vertex errors.</p>
+    <p>On the Structured3D dataset, the proposed method achieves the highest Angle F1 score among the compared approaches. On the SceneCAD validation split, it matches the highest Room IoU and achieves the best Corner and Angle F1 scores under the same evaluation protocol. These findings demonstrate that an informative field representation can replace much of the structural reasoning typically assigned to learned polygon decoders.</p>
+  </section>
+  <section id="method" class="band">
+    <div class="wrap">
+      <h2>Method</h2>
+      <p class="intro">How does a 3D scan become a set of room polygons?</p>
+      <button class="figure" data-zoom="Method overview" aria-label="Enlarge the method diagram">
+        <img src="assets/method_overview.png" alt="SDFNet predicts a field, geometric extraction produces room polygons, and a graph network refines vertices." loading="lazy" width="3080" height="895">
+        <svg><use href="#expand"/></svg>
+      </button>
+      <ol class="steps">
+        <li><h3>Predict the field</h3><p>We project the scan onto a top-down density map. SDFNet predicts the signed distance at each pixel. We use the pointwise minimum of per-room distance fields as the training target.</p></li>
+        <li><h3>Extract rooms</h3><p>Watershed separates rooms in multi-room layouts. A geometry gate checks whether each contour supports straightening its walls along the dominant axes.</p></li>
+        <li><h3>Refine corners</h3><p>A small graph network uses local field gradients and SDFNet features to adjust corner positions. The polygon’s vertex order stays fixed.</p></li>
+      </ol>
+    </div>
+  </section>
+  <section id="results" class="wrap">
+    <h2>Results</h2>
+    <div class="switch" role="group" aria-label="Results dataset">
+      <button data-dataset="structured3d" aria-pressed="true">Structured3D</button><button data-dataset="scenecad" aria-pressed="false">SceneCAD</button>
+    </div>
+    <p class="intro" id="split" aria-live="polite"></p>
+    <div class="results-grid">
+      <div>
+        <h3>Reconstruction accuracy</h3>
+        <table aria-label="Reconstruction scores in percent">
+          <thead><tr><th>Method</th><th id="room">Room F1</th><th>Corner F1</th><th>Angle F1</th></tr></thead><tbody></tbody>
+        </table>
+        <p class="note">All scores are percentages. Higher is better. Baseline scores follow CAGE.</p>
+      </div>
+      <div>
+        <h3>Qualitative comparison</h3>
+        <button class="figure examples" data-zoom="Qualitative comparison" aria-label="Enlarge the qualitative comparison">
+          <img src="assets/structured3d_comparison.png" alt="Structured3D predictions across methods and ground truth" loading="lazy">
+          <svg><use href="#expand"/></svg>
+        </button>
+        <p class="note">Colors distinguish rooms. Select the figure to enlarge.</p>
+      </div>
+    </div>
+  </section>
+  <section id="citation" class="band">
+    <div class="text">
+      <div class="cite-head"><h2>Citation</h2><button class="button" id="copy" aria-live="polite"><svg><use href="#copy-symbol"/></svg><span>Copy BibTeX</span></button></div>
+      <pre><code id="bibtex">@inproceedings{acharjee2027floorsdf,
+  title={{FloorSDF}: Floorplan Reconstruction Through Field Prediction and Geometry-Aware Vectorization},
+  author={Acharjee, Sanjay and Ratul, Abir Khan and Pati{\~n}o, Diego and Sakib, Md Nazmus},
+  booktitle={Proceedings of the AAAI Conference on Artificial Intelligence},
+  year={2027}
+}</code></pre>
+    </div>
+  </section>
+</main>
+<footer><a class="brand" href="#top"><img src="assets/mark.svg" alt="" width="26" height="26">FloorSDF</a><a href="https://iset-lab.github.io/">iSET Lab <svg><use href="#out"/></svg></a><span>The University of Texas at Arlington</span></footer>
+<dialog id="release" aria-labelledby="release-title">
+  <form method="dialog"><button class="circle" aria-label="Close"><svg><use href="#close"/></svg></button></form>
+  <h2 id="release-title">Code release</h2><p>The FloorSDF implementation is being prepared for release. The repository link will appear here when the code is public.</p>
+</dialog>
+<dialog id="zoom" aria-label="Enlarged figure">
+  <form method="dialog"><button class="circle" aria-label="Close figure"><svg><use href="#close"/></svg></button></form>
+  <img alt="">
+</dialog>
+<dialog id="viewer" aria-labelledby="viewer-title">
+  <form method="dialog"><button class="circle" aria-label="Close comparison"><svg><use href="#close"/></svg></button></form>
+  <div class="viewer-grid">
+    <div class="settings">
+      <div class="scene">Structured3D · Scene 3301</div>
+      <h2 id="viewer-title">Compare layers</h2>
+      <p>Drag the divider to compare a layer on the left with the final prediction on the right.</p>
+      <div class="switch" role="group" aria-label="Choose left layer">
+        <button data-view="density">Density map</button><button data-view="sdf">Predicted SDF</button><button data-view="reference">Ground truth</button>
+      </div>
+      <p id="explain"></p>
+      <div class="pager">
+        <button data-step="-1" class="circle" aria-label="Previous scene"><svg class="prev"><use href="#right"/></svg></button>
+        <div class="dots" role="group" aria-label="Choose a scene"></div>
+        <button data-step="1" class="circle" aria-label="Next scene"><svg><use href="#right"/></svg></button>
+      </div>
+    </div>
+    <div class="compare">
+      <img class="after" alt="FloorSDF final room polygons">
+      <img class="before" alt="">
+      <div class="divider"><svg><use href="#slide"/></svg></div>
+      <input type="range" aria-label="Position of comparison divider" min="0" max="100" value="50">
+    </div>
+  </div>
+</dialog>
+<dialog id="surface" aria-labelledby="surface-title">
+  <form method="dialog"><button class="circle" aria-label="Close 3D view"><svg><use href="#close"/></svg></button></form>
+  <div class="scene">Structured3D · Scene 3301</div>
+  <h2 id="surface-title">Predicted distance field</h2>
+  <p>Drag to rotate. Height shows the negative of the predicted SDF, so room interiors rise above the background.</p>
+  <canvas id="terrain" width="1280" height="860" tabindex="0" aria-label="Predicted SDF as a 3D surface. Drag or use the arrow keys to rotate."></canvas>
+  <div class="legend"><span>−32 px · Inside</span><i></i><span>Outside · +32 px</span></div>
+  <div class="orbit-controls">
+    <div class="pager">
+      <button data-step="-1" class="circle" aria-label="Previous scene"><svg class="prev"><use href="#right"/></svg></button>
+      <div class="dots" role="group" aria-label="Choose a scene"></div>
+      <button data-step="1" class="circle" aria-label="Next scene"><svg><use href="#right"/></svg></button>
+    </div>
+    <label>Height <input type="range" id="height" min="0" max="120" value="72"></label>
+    <button class="button" id="reset">Reset view</button>
+  </div>
+</dialog>
+</body>
+</html>
