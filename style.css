@@ -12,10 +12,9 @@ svg{height:1.22em;width:1.22em;fill:none;stroke:currentColor;stroke-width:1.8;st
 :focus-visible{outline:3px solid #5e8bf6;outline-offset:4px}
 header{border-bottom:1px solid #e9edf4}
 nav,footer{display:flex;align-items:center;gap:32px;max-width:1216px;margin:auto;padding:0 32px;height:68px;font-size:14px;font-weight:510;color:#43506a}
-.brand,nav .lab,footer a{display:inline-flex;align-items:center;gap:6px}
+.brand,footer a{display:inline-flex;align-items:center;gap:6px}
 .brand{font-size:21px;font-weight:745;letter-spacing:-.055em;margin-right:auto;color:var(--ink);gap:9px}
-.lab{padding-left:28px;border-left:1px solid var(--line);color:var(--blue);font-weight:620}
-.lab svg,footer svg{width:15px;height:15px;stroke-width:2}
+footer svg{width:15px;height:15px;stroke-width:2}
 .hero{text-align:center;padding:48px 28px 0;background:linear-gradient(180deg,#f6f9ff88,transparent 360px)}
 .venue{display:flex;align-items:center;justify-content:center;gap:13px;text-transform:uppercase;color:var(--blue);font-size:14px;font-weight:685;letter-spacing:.12em;line-height:1.5}
 .venue:before,.venue:after{content:"";width:27px;height:1px;background:#88a3ef}
@@ -127,7 +126,6 @@ dialog h2{text-align:left;font-size:30px;margin:12px 0}
  .hero{padding:36px 18px 0}
  .wide{display:none}
  nav{gap:17px;padding:0 18px;font-size:13px}
- nav .lab{padding-left:15px}
  .wrap,.text{width:calc(100% - 40px)}
  .triptych button{font-size:14px}
  .authors{max-width:440px;gap:4px 18px}
@@ -182,7 +180,7 @@ dialog h2{text-align:left;font-size:30px;margin:12px 0}
  #viewer{padding:24px 12px 16px}
 }
 @media(max-width:365px){
- nav{gap:12px}.lab{border:0;padding-left:0!important}
+ nav{gap:12px}
  .button{padding:0 9px}.button small{display:none}
  .settings .switch button{font-size:11px;padding:6px 5px}
  th,td{padding:10px 3px}
