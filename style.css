@@ -25,7 +25,7 @@ h1{margin:8px auto 0;font-size:clamp(26px,2.55vw,38px);line-height:1.19;letter-s
 .authors a:hover{text-decoration:underline;text-underline-offset:4px}
 .university{margin-top:4px;font-size:16px;color:#485872;letter-spacing:-.012em}
 .actions,.pager,.button,.circle,.inspect,.dots,.controls,.cite-head{display:flex;align-items:center;justify-content:center}
-.actions{gap:10px;margin-top:23px}
+.actions{gap:10px;margin-top:23px;flex-wrap:wrap}
 .button,.circle,.inspect,.switch button{transition:background .18s,color .18s,border-color .18s,box-shadow .18s}
 .button,.circle{background:white;border:1px solid #d4dce8;box-shadow:0 2px 3px #19284807}
 .button{font-size:14px;font-weight:570;gap:8px;min-height:42px;border-radius:25px;padding:0 20px}
@@ -142,6 +142,10 @@ dialog h2{text-align:left;font-size:30px;margin:12px 0}
  #explain{order:1;min-height:0}
  .compare{width:min(100%,47vh)}
  footer{padding:0 20px;gap:15px;font-size:12px}
+}
+@media(max-width:660px){
+ .actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));max-width:380px;margin-inline:auto}
+ .actions .button{padding-inline:6px}
 }
 @media(max-width:590px){
  nav{height:56px;gap:16px}

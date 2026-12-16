@@ -8,7 +8,7 @@
   <meta property="og:title" content="FloorSDF · Floorplan Reconstruction Through Field Prediction and Geometry-Aware Vectorization">
   <meta property="og:description" content="An interactive look at 3D scan-to-floorplan reconstruction. AAAI 2027, The University of Texas at Arlington.">
   <link rel="icon" href="assets/mark.svg">
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="style.css?v=2">
   <script src="surfaces.js" defer></script>
   <script src="site.js" defer></script>
 </head>
@@ -17,6 +17,7 @@
   <symbol id="cube" viewBox="0 0 24 24"><path d="m12 2 9 5v10l-9 5-9-5V7zM3 7l9 5 9-5m-9 5v10"/></symbol>
   <symbol id="right" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
   <symbol id="out" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+  <symbol id="abstract-icon" viewBox="0 0 24 24"><path d="M4 5h16M4 10h16M4 15h16M4 20h10"/></symbol>
   <symbol id="paper" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8zM14 2v6h6M8 12h8m-8 4h6"/></symbol>
   <symbol id="quote" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M3 5h8v7c0 4-2 7-7 8v-3c2-.6 3-1.9 3-4H3zm11 0h8v7c0 4-2 7-7 8v-3c2-.6 3-1.9 3-4h-4z"/></symbol>
   <symbol id="code" viewBox="0 0 24 24"><path d="m7 7-5 5 5 5m10-10 5 5-5 5m-3-14-4 18"/></symbol>
@@ -44,7 +45,8 @@
     </div>
     <p class="university">The University of Texas at Arlington</p>
     <div class="actions">
-      <a class="button primary" href="#abstract"><svg><use href="#paper"/></svg>Abstract</a>
+      <a class="button primary" href="#abstract"><svg aria-hidden="true"><use href="#abstract-icon"/></svg>Abstract</a>
+      <a class="button" href="assets/FloorSDF-Supplement.pdf" type="application/pdf" target="_blank" rel="noopener" aria-label="Supplementary material (PDF, 8 pages, opens in a new tab)"><svg aria-hidden="true"><use href="#paper"/></svg>Supplement <small>PDF</small></a>
       <button class="button" data-open="release"><svg><use href="#code"/></svg>Code <small>Soon</small></button>
       <a class="button" href="#citation"><svg><use href="#quote"/></svg>BibTeX</a>
     </div>
