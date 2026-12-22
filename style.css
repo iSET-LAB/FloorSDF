@@ -146,6 +146,7 @@ dialog h2{text-align:left;font-size:30px;margin:12px 0}
 @media(max-width:660px){
  .actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));max-width:380px;margin-inline:auto}
  .actions .button{padding-inline:6px}
+ .actions .button:last-child:nth-child(odd){grid-column:1/-1;justify-self:center;width:calc(50% - 5px)}
 }
 @media(max-width:590px){
  nav{height:56px;gap:16px}
